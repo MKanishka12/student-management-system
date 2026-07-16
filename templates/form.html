@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; background: #f4f6f8; }
+        .card { background: white; padding: 20px; border-radius: 8px; }
+        label { display: block; margin-top: 12px; }
+        input { width: 100%; padding: 8px; margin-top: 5px; }
+        .btn { display: inline-block; margin-top: 15px; background: #0d6efd; color: white; padding: 8px 14px; border-radius: 6px; border: none; }
+        .back { margin-left: 10px; color: #555; }
+        .error { color: red; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>{{ title }}</h2>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        <form method="POST">
+            <label>Name</label>
+            <input type="text" name="name" value="{{ student.name if student else '' }}">
+ 
+            <label>Department</label>
+            <input type="text" name="department" value="{{ student.department if student else '' }}">
+ 
+            <label>Age</label>
+            <input type="text" name="age" value="{{ student.age if student else '' }}">
+ 
+            <button class="btn" type="submit">Save</button>
+            <a class="back" href="{{ url_for('home') }}">Back</a>
+        </form>
+    </div>
+</body>
+</html>
