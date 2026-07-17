@@ -55,7 +55,7 @@ def edit_student(id):
         if not name or not department or not age:
             error = 'All fields are required.'
         elif not age.isdigit():
-            error = 'Age must be a number.'
+            error = 'Age must be a number!!!'
         else:
             student.name = name
             student.department = department
